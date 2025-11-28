@@ -14,7 +14,7 @@ sudo nano /etc/sddm.conf
 
 [Autologin]
 User=crtuser
-Session=hyprland.desktop
+Session=plasma.desktop
 
 cd /boot/loader/entries/
           RENAME KERNEL TO linux-zen.conf
@@ -22,7 +22,7 @@ cd /boot/loader/entries/
 sudo nano /boot/loader/loader.conf
                                      
 default linux-zen.conf
-timeout 3
+timeout 0
 console-mode max
-editor none
+editor no
 
