@@ -1,0 +1,28 @@
+sudo nano /etc/mkinitcpio.conf
+sudo mkinitcpio -P
+
+sudo nano /usr/local/bin/unbind-sata-nvme.sh
+
+ACTION=="pci_slot", SUBSYSTEM=="pci", RUN+="/usr/local/bin/unbind-sata-nvme.sh"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x1e02", RUN+="/usr/local/bin/unbind-sata-nvme.sh"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1d89", ATTR{device}=="0xef25", RUN+="/usr/local/bin/unbind-sata-nvme.sh"
+
+
+sudo pacman -S git
+
+sudo nano /etc/sddm.conf
+
+[Autologin]
+User=crtuser
+Session=hyprland.desktop
+
+cd /boot/loader/entries/
+          RENAME KERNEL TO linux-zen.conf
+
+sudo nano /boot/loader/loader.conf
+                                     
+default linux-zen.conf
+timeout 3
+console-mode max
+editor none
+
